@@ -1,1 +1,88 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAMZI AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif}
+header{background:#191e2b;padding:22px;text-align:center;border-bottom:2px solid #dcae42}
+h1{color:#f2bd4c;margin:0}
+header p{color:#aaa}
+main{padding:15px;max-width:650px;margin:auto}
+h2{color:#f2bd4c;font-size:19px}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.member{background:#202738;border:1px solid #424b60;border-radius:15px;padding:14px;text-align:center}
+.avatar{font-size:48px;animation:work 2s infinite alternate}
+@keyframes work{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.member h3{margin:7px 0}
+.member p{font-size:12px;color:#b6bfd0}
+button{background:#d6a83e;border:0;border-radius:9px;padding:11px;color:#171717;font-weight:bold}
+.team button{width:100%}
+.panel{background:#202738;border-radius:14px;padding:15px;margin-top:18px}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #566078;background:#111724;color:white;margin:8px 0}
+#messages{height:180px;overflow:auto;background:#111724;padding:10px;border-radius:9px;font-size:14px}
+.msg{padding:8px;margin:6px 0;background:#29354a;border-radius:8px}
+small{color:#aab3c4}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 RAMZI AI</h1>
+<p>مركز العمليات الذكي</p>
+</header>
+<main>
+<h2>🏢 مكتب الفريق</h2>
+<div class="team">
+<div class="member">
+<div class="avatar">👨🏻‍💻</div>
+<h3>أحمد</h3><p>مطور التطبيقات</p>
+<button onclick="selectMember('أحمد')">أعطه أمراً</button>
+</div>
+<div class="member">
+<div class="avatar">👩🏻‍💻</div>
+<h3>إيناس</h3><p>صناعة المحتوى</p>
+<button onclick="selectMember('إيناس')">أعطها أمراً</button>
+</div>
+<div class="member">
+<div class="avatar">🧑🏻‍💻</div>
+<h3>عمر</h3><p>تحليل البيانات</p>
+<button onclick="selectMember('عمر')">أعطه أمراً</button>
+</div>
+<div class="member">
+<div class="avatar">👨🏻‍🎧</div>
+<h3>محمود</h3><p>التسويق الرقمي</p>
+<button onclick="selectMember('محمود')">أعطه أمراً</button>
+</div>
+</div>
+<div class="panel">
+<h2>📋 غرفة أوامر المدير</h2>
+<p id="target">الأمر موجه إلى: الفريق بالكامل</p>
+<input id="command" placeholder="اكتب أمرك هنا...">
+<button onclick="sendCommand()">إرسال الأمر</button>
+<div id="messages"><div class="msg">مرحباً أيها المدير! فريق RAMZI AI جاهز.</div></div>
+<small>نسخة أولية تجريبية — الأوامر تُعرض هنا ولا تُنفذ خارج التطبيق بعد.</small>
+</div>
+</main>
+<script>
+let selected="الفريق بالكامل";
+function selectMember(name){
+selected=name;
+document.getElementById("target").innerText="الأمر موجه إلى: "+name;
+}
+function sendCommand(){
+let input=document.getElementById("command");
+let value=input.value.trim();
+if(!value)return;
+let box=document.getElementById("messages");
+box.innerHTML+='<div class="msg">👑 المدير → '+selected+': '+value+'</div>';
+box.innerHTML+='<div class="msg">📩 تم تسجيل الأمر في النسخة التجريبية. يلزم ربط الذكاء الاصطناعي لتنفيذه.</div>';
+input.value="";
+box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
+
